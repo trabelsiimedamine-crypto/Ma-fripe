@@ -1,0 +1,15 @@
+{
+ "name": "Ma Fripe",
+ "short_name": "Ma Fripe",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f8f5ee",
+ "theme_color": "#1f4a38",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
