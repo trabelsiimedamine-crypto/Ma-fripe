@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ma Fripe</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ma Fripe">
-<meta name="theme-color" content="#1f4a38">
+<meta name="theme-color" content="#17263c">
 <meta name="claude:search" content="Démo d’une application de gestion pour la revente de friperie : photos des pièces, fiches, recherche, envois, livreurs et bénéfice.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
 <style>
@@ -87,9 +87,110 @@ textarea{width:100%;height:90px;margin-top:8px;border-radius:10px;background:var
 .line{display:flex;justify-content:space-between;gap:6px}.line small{white-space:nowrap}
 .pill{color:var(--stitch)}
 nav{align-items:flex-end}nav .add svg{width:52px;height:52px;padding:13px;margin-top:-26px;border-radius:50%;background:#1f4a38;color:#fff;border:3px solid var(--card)}
+
+:root{--bg:#f1f6f2;--card:#fff;--ink:#0f2a1f;--mute:#5c7468;--denim:#12694a;--kraft:#dbe8df;--stitch:#12694a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081510;--card:#10231b;--ink:#eaf6ef;--mute:#93ae9f;--denim:#178a60;--kraft:#1d382b;--stitch:#63d3a0}}
+:root[data-theme=dark]{--bg:#081510;--card:#10231b;--ink:#eaf6ef;--mute:#93ae9f;--denim:#178a60;--kraft:#1d382b;--stitch:#63d3a0}
+*{-webkit-tap-highlight-color:transparent}
+.hero{background:linear-gradient(145deg,#17845c,#0b3d2c);box-shadow:0 12px 28px #0b3d2c40}
+.bars i{background:#ffffff38}.bars div:last-child i{background:#b9f5cf}
+nav .add svg{background:linear-gradient(145deg,#1b9a6b,#0d5039);box-shadow:0 6px 16px #0d503966}
+nav{box-shadow:0 -6px 24px #0b3d2c14}
+fieldset,.item,.stats div{box-shadow:0 2px 10px #0b3d2c0d}
+button,.btn,.item,.tile,.pick{transition:transform .12s,background .2s}
+button:active,.btn:active,.item:active,.tile:active,.pick:active{transform:scale(.97)}
+input,select,textarea{font-size:16px}
+input:focus,select:focus{border-color:var(--stitch);outline:2px solid #12694a33}
+main.in{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+a.btn{display:block;text-align:center;font-weight:700;padding:11px;margin-top:12px;border-radius:10px;border:1px solid var(--stitch);color:var(--stitch)}
+button.danger{background:none;color:#d0483b;border:1px solid #d0483b55}
+.toast{position:fixed;bottom:96px;left:16px;right:16px;z-index:5;background:#0b3d2c;color:#fff;padding:12px;border-radius:12px;text-align:center;font-weight:700;animation:in .2s}
+.thumbs button{width:auto;margin:0;padding:0;background:none;position:relative}
+.thumbs button::after{content:"×";position:absolute;top:3px;right:3px;width:22px;height:22px;line-height:20px;border-radius:50%;background:#000a;color:#fff}
+#sp{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:#0f4c3f;color:#fff;font-size:24px;font-weight:700;transition:opacity .3s,visibility .3s;animation:bye 0s 2.5s forwards}
+#sp svg{width:112px;height:112px;border-radius:28px;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+#sp.off{opacity:0;visibility:hidden}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes bye{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
+
+legend+*{clear:both}
+h2{display:flex;align-items:center;gap:8px;margin-top:26px}
+h2::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(#35c48a,#0d5c40)}
+legend{margin-bottom:8px;color:var(--stitch);font-size:16px}
+fieldset{margin-bottom:16px;padding:8px 14px 16px;border:1px solid var(--kraft)}
+label{margin:12px 0 4px}
+.row{align-items:center}.row b{text-align:right}
+.stats div{border:0;border-top:4px solid #22a06b}.stats div:nth-child(2){border-color:#e2a32b}.stats div:nth-child(3){border-color:#2b93b8}
+.two{background:linear-gradient(120deg,#22a06b24,#2b93b824)}
+[data-s="En stock"]{--c:#1c8c5e}[data-s="Réservé"]{--c:#a86d0c}[data-s="Envoyé"]{--c:#2378a0}[data-s="Arrivé"]{--c:#4f8a1f}[data-s="Retourné"]{--c:#c24436}
+.tile .badge[data-s]{background:var(--c);color:#fff}.pill[data-s]{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.savebar{position:sticky;bottom:84px;z-index:3;box-shadow:0 8px 22px #0006}
+main.in>*{animation:in .35s ease-out backwards}main.in>:nth-child(2){animation-delay:.05s}main.in>:nth-child(3){animation-delay:.1s}main.in>:nth-child(4){animation-delay:.15s}main.in>:nth-child(n+5){animation-delay:.2s}
+main.in{animation:none}
+.bars i{transform-origin:bottom;animation:grow .7s ease-out}
+@keyframes grow{from{transform:scaleY(0)}}
+#sp{background:radial-gradient(circle at 50% 40%,#1b9a6b,#0f4c3f 45%,#072a20);animation:bye 0s 4s forwards;transition:opacity .5s,visibility .5s,transform .5s}
+#sp.off{transform:scale(1.12)}
+#sp .logo{position:relative;display:grid}
+#sp .logo::before,#sp .logo::after{content:"";position:absolute;inset:0;border-radius:28px;border:2px solid #b9f5cf;animation:ring 1.4s ease-out infinite}
+#sp .logo::after{animation-delay:.7s}
+#sp svg{box-shadow:0 18px 40px #0007;animation:pop .8s cubic-bezier(.2,1.6,.4,1) backwards}
+#sp b{margin-top:18px;font-size:30px;animation:in .6s .35s backwards}
+#sp i{width:130px;height:4px;border-radius:4px;background:linear-gradient(90deg,#b9f5cf,#ffd27a) left/0 100% no-repeat #ffffff22;animation:load 1.5s .2s ease-in-out forwards}
+@keyframes ring{to{transform:scale(1.7);opacity:0}}
+@keyframes load{to{background-size:100% 100%}}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+
+:root{--bg:#f4f6f9;--card:#fff;--ink:#17263c;--mute:#667287;--denim:#d9503f;--kraft:#e1e6ee;--stitch:#1b7d8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1522;--card:#172338;--ink:#eef2f8;--mute:#9aa8bd;--denim:#d9503f;--kraft:#26344d;--stitch:#5cc4d1}}
+:root[data-theme=dark]{--bg:#0d1522;--card:#172338;--ink:#eef2f8;--mute:#9aa8bd;--denim:#d9503f;--kraft:#26344d;--stitch:#5cc4d1}
+.hero{background:linear-gradient(145deg,#2b4468,#17263c);box-shadow:0 12px 28px #0004}
+.bars i{background:#ffffff33}.bars div:last-child i{background:#ef6351}
+nav .add svg{background:linear-gradient(145deg,#ff7a68,#d9503f);box-shadow:0 6px 16px #ef635166}
+h2::before{background:linear-gradient(#ef6351,#b7831f)}
+legend{color:var(--stitch)}
+.stats div{border-color:#ef6351}.stats div:nth-child(2){border-color:#1f8f9e}.stats div:nth-child(3){border-color:#b7831f}
+.two{background:linear-gradient(120deg,#ef635122,#1f8f9e22)}
+.toast{background:#17263c}
+[data-s="En stock"]{--c:#c94433}[data-s="Envoyé"]{--c:#177a87}[data-s="Arrivé"]{--c:#96690f}[data-s="Réservé"]{--c:#6a58b0}[data-s="Retourné"]{--c:#6b7280}
+#sp{background:radial-gradient(circle at 50% 40%,#2f4c75,#17263c 50%,#0b1220)}
+#sp .logo::before,#sp .logo::after{border-color:#ef6351}
+#sp i{background-image:linear-gradient(90deg,#ef6351,#ffd27a)}
+
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;overflow-x:hidden}
+button,a,label,.tile,.item,nav{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,.btn,.item,.tile,.pick{transition:transform .22s cubic-bezier(.2,1.6,.4,1),background .2s,box-shadow .2s}
+button,input,select,.pick,a.btn{border-radius:14px;min-height:48px}
+fieldset,.item{border-radius:20px}
+.hero{border:0;border-radius:26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-80px;background:radial-gradient(#ef635155,transparent 70%)}
+.stats div{border-radius:16px;box-shadow:0 8px 20px #17263c12}
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--kraft);border-radius:24px;max-width:460px;margin:auto;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 10px 30px #0003}
+nav button{min-height:46px;border-radius:16px}
+nav button.on:not(.add){background:color-mix(in srgb,var(--stitch) 16%,transparent)}
+nav button.on svg{animation:tap .4s cubic-bezier(.2,1.8,.4,1)}
+@keyframes tap{50%{transform:translateY(-3px) scale(1.15)}}
+.savebar{bottom:96px}.toast{bottom:104px}
+main{padding-bottom:120px}
+main.in>*{animation-name:slide;animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translate(var(--dx,0px),14px)}}
+.empty{text-align:center;padding:26px 16px;border:1.5px dashed var(--kraft);border-radius:22px;color:var(--mute)}
+.empty span{display:block;font-size:44px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+details{margin:0 0 14px}
+summary{list-style:none;cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-radius:16px;background:var(--card);border:1px solid var(--kraft);font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--stitch)}
+details[open]>summary{margin-bottom:10px}details[open]>summary::after{content:"−"}
+details[open]>:not(summary){animation:in .3s ease-out}
 </style>
 </head>
 <body>
+<div id="sp" aria-hidden="true"><div class="logo"><svg viewBox="0 0 512 512"><path fill="#17263c" d="M0 0h512v512H0z"/><path fill="#f3f2ed" d="M187 110h139l114 70-41 82-48-23v171H162V239l-48 23-41-82z"/><path fill="#c94a24" d="M206 113h101c0 24-22 44-50 44s-51-20-51-44z"/></svg></div><b>Ma Fripe</b><i></i></div>
 <main id="v"></main>
 <nav id="n"></nav>
 <script>
@@ -107,14 +208,14 @@ const flt=f=>{filt=f;draw()};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function save(){if(!store){toast('Non enregistré');return false}const t=store.transaction('k','readwrite');t.objectStore('k').put(db,'db');t.onabort=()=>toast('Mémoire pleine : non enregistré');return true}
-const card=i=>`<div class="item" onclick="edit(${i.id})">${i.ph[0]?`<img src="${i.ph[0].src}" alt="">`:'<div class="ph">👕</div>'}<div class="grow"><b>${esc(i.type)} ${esc(i.marque)}</b><small>Taille ${esc(i.taille)}</small><span class="pill">${esc(i.status)}</span>${old(i)?' <span class="pill">+30 j</span>':''}${i.lieu?`<small>Rangé : ${esc(i.lieu)}</small>`:''}</div><span class="price">${esc(i.vente)} DT</span></div>`;
+const card=i=>`<div class="item" onclick="edit(${i.id})">${i.ph[0]?`<img src="${esc(i.ph[0].src)}" alt="">`:'<div class="ph">👕</div>'}<div class="grow"><b>${esc(i.type)} ${esc(i.marque)}</b><small>Taille ${esc(i.taille)}</small><span class="pill" data-s="${esc(i.status)}">${esc(i.status)}</span>${old(i)?' <span class="pill">+30 j</span>':''}${i.lieu?`<small>Rangé : ${esc(i.lieu)}</small>`:''}</div><span class="price">${esc(i.vente)} DT</span></div>`;
 const ico=t=>/pantalon|jean/i.test(t)?'👖':/robe/i.test(t)?'👗':/veste|manteau|pull/i.test(t)?'🧥':/chauss|basket/i.test(t)?'👟':'👕';
-const tile=i=>`<div class="tile" onclick="edit(${i.id})">${i.ph[0]?`<img class="pic" src="${i.ph[0].src}" alt="">`:`<div class="pic">${ico(i.type)}</div>`}<span class="badge">${esc(i.status)}</span><section><div class="line"><b>${esc(i.marque||i.type)}</b><small>Taille ${esc(i.taille)}</small></div><small>${esc(i.type)} ${esc(i.color)}</small><b>${esc(i.vente||0)} DT</b></section></div>`;
+const tile=i=>`<div class="tile" onclick="edit(${i.id})">${i.ph[0]?`<img class="pic" src="${esc(i.ph[0].src)}" alt="">`:`<div class="pic">${ico(i.type)}</div>`}<span class="badge" data-s="${esc(i.status)}">${esc(i.status)}</span><section><div class="line"><b>${esc(i.marque||i.type)}</b><small>Taille ${esc(i.taille)}</small></div><small>${esc(i.type)} ${esc(i.color)}</small><b>${esc(i.vente||0)} DT</b></section></div>`;
 const months=it=>[5,4,3,2,1,0].map(k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);const m=d.toLocaleDateString('en-CA').slice(0,7);return{l:d.toLocaleDateString('fr',{month:'short'}),v:sum(it.filter(i=>i.status==='Arrivé'&&(i.dArr||i.dVente||'').startsWith(m)),i=>(+i.vente||0)-cost(i))}});
 const NEXT={'En stock':['Réservé','Marquer réservée','dVente'],'Réservé':['Envoyé','Marquer envoyée','dEnvoi'],'Envoyé':['Arrivé','Marquer livrée','dArr'],'Retourné':['En stock','Remettre en stock']};
 function step(){const n=NEXT[cur.status];cur.status=n[0];if(n[2])cur[n[2]]=today();if(n[0]==='Envoyé')cur.pay='Chez le livreur';if(n[0]==='En stock')cur.pay='Non payé';save();draw()}
 function mark(st,p){cur.status=st;cur.pay=p;save();draw()}
-function detail(i){const l=db.livreurs.find(l=>l.nom===i.livreur),at=S.indexOf(i.status);const r=(k,v)=>v&&v!=='—'?`<div class="row"><span>${k}</span><b>${esc(v)}</b></div>`:'';return`<h2>${esc(i.type)} ${esc(i.marque)}</h2>${i.ph.length?`<div class="thumbs">${i.ph.map(p=>`<img src="${p.src}" alt="" style="width:140px;height:140px">`).join('')}</div>`:''}<div class="steps">${S.slice(0,4).map((x,k)=>`<div class="${k<=at&&at<4?'on':''}">${x}</div>`).join('')}</div>${i.status==='Retourné'?'<span class="pill">Retourné</span>':''}${NEXT[i.status]?`<button onclick="step()">${NEXT[i.status][1]}</button>`:''}${i.status==='Envoyé'?`<button onclick="mark('Retourné','Non payé')">Colis retourné</button>`:''}${i.status==='Arrivé'&&i.pay!=='Encaissé'?`<button onclick="mark('Arrivé','Encaissé')">Argent encaissé</button>`:''}<fieldset style="margin-top:12px">${r('Bénéfice',((+i.vente||0)-cost(i)).toFixed(2)+' DT')}${r('Prix de vente',i.vente+' DT')}${r('Coût total',cost(i).toFixed(2)+' DT')}${r('Taille',i.taille)}${r('Couleur',i.color)}${r('État',i.etat)}${r('Rangement',i.lieu)}${r('Client',i.client)}${r('Adresse',i.adr)}${r('Paiement',i.pay)}${r('Livreur',i.livreur)}${r('Suivi',i.suivi)}</fieldset>${l&&l.tel?`<a class="btn alt" href="tel:${esc(l.tel)}">Appeler le livreur</a>`:''}${share(i)}<button onclick="go('add',true)">Modifier la fiche</button>`}
+function detail(i){const l=db.livreurs.find(l=>l.nom===i.livreur),at=S.indexOf(i.status);const r=(k,v)=>v&&v!=='—'?`<div class="row"><span>${k}</span><b>${esc(v)}</b></div>`:'';return`<h2>${esc(i.type)} ${esc(i.marque)}</h2>${i.ph.length?`<div class="thumbs">${i.ph.map(p=>`<img src="${esc(p.src)}" alt="" style="width:140px;height:140px">`).join('')}</div>`:''}<div class="steps">${S.slice(0,4).map((x,k)=>`<div class="${k<=at&&at<4?'on':''}">${x}</div>`).join('')}</div>${i.status==='Retourné'?'<span class="pill">Retourné</span>':''}${NEXT[i.status]?`<button onclick="step()">${NEXT[i.status][1]}</button>`:''}${i.status==='Envoyé'?`<button onclick="mark('Retourné','Non payé')">Colis retourné</button>`:''}${i.status==='Arrivé'&&i.pay!=='Encaissé'?`<button onclick="mark('Arrivé','Encaissé')">Argent encaissé</button>`:''}<fieldset style="margin-top:12px">${r('Bénéfice',((+i.vente||0)-cost(i)).toFixed(2)+' DT')}${r('Prix de vente',i.vente+' DT')}${r('Coût total',cost(i).toFixed(2)+' DT')}${r('Taille',i.taille)}${r('Couleur',i.color)}${r('État',i.etat)}${r('Rangement',i.lieu)}${r('Client',i.client)}${r('Adresse',i.adr)}${r('Paiement',i.pay)}${r('Livreur',i.livreur)}${r('Suivi',i.suivi)}</fieldset>${l&&l.tel?`<a class="btn alt" href="tel:${esc(l.tel)}">Appeler le livreur</a>`:''}${share(i)}<button onclick="go('add',true)">Modifier la fiche</button>${delBtn('delItem()','Supprimer la pièce')}`}
 function stats(){const it=db.items,v=it.filter(i=>i.status==='Arrivé'),d=v.filter(i=>i.dAchat&&i.dArr),g={};v.forEach(i=>g[i.marque]=(g[i.marque]||0)+(+i.vente||0)-cost(i));const r=(k,x)=>`<div class="row"><span>${k}</span><b>${x}</b></div>`;return box('Statistiques',r('Taux de vente',it.length?Math.round(v.length/it.length*100)+' %':'0 %')+r('Délai moyen de vente',d.length?Math.round(sum(d,i=>(new Date(i.dArr)-new Date(i.dAchat))/864e5)/d.length)+' jours':'Pas encore')+Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,x])=>r('Meilleure marque : '+esc(k),x.toFixed(2)+' DT')).join(''))}
 function live(){const g=$('gain');if(g)g.textContent='Bénéfice prévu : '+((+$('vente').value||0)-(+$('achat').value||0)-(+$('frais').value||0)).toFixed(2)+' DT'}
 addEventListener('input',live);
@@ -124,33 +225,44 @@ const sel=(k,t,o,v)=>`<label for="${k}">${t}</label><select id="${k}">${o.map(x=
 const file=(f,t)=>`<label>${t}</label><label class="pick main">📷 Prendre une photo<input id="cam" type="file" accept="image/*" capture="environment" onchange="${f}(this)"></label><label class="pick">Choisir depuis la galerie<input type="file" accept="image/*" multiple onchange="${f}(this)"></label>`;
 function shot(f){return new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,400/Math.max(im.width,im.height));c.width=im.width*r;c.height=im.height*r;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.6);c.width=c.height=8;x.drawImage(im,0,0,8,8);ok({src,sig:[...x.getImageData(0,0,8,8).data]});URL.revokeObjectURL(im.src)};im.onerror=()=>ok(null);im.src=URL.createObjectURL(f)})}
 async function addPh(el){for(const f of el.files){const p=await shot(f);if(p)photos.push(p)}el.value='';thumbs()}
-function thumbs(){$('th').innerHTML=photos.map(p=>`<img src="${p.src}" alt="">`).join('')}
+function thumbs(){$('th').innerHTML=photos.map((p,k)=>`<button type="button" aria-label="Retirer la photo" onclick="photos.splice(${k},1);thumbs()"><img src="${esc(p.src)}" alt=""></button>`).join('')}
 async function find(el){if(!el.files[0])return;const q=await shot(el.files[0]);el.value='';if(!q)return;const d=p=>p.sig.reduce((s,v,k)=>s+Math.abs(v-q.sig[k]),0);const r=db.items.filter(i=>i.ph.length).map(i=>[Math.min(...i.ph.map(d)),i]).sort((a,b)=>a[0]-b[0]).slice(0,3);$('res').innerHTML=r.length?'<small>Pièces les plus proches (essai) :</small>'+r.map(x=>card(x[1])).join(''):'<small>Aucune pièce avec photo. Ajoutez-en une, puis réessayez.</small>'}
 function text(q){q=q.toLowerCase();$('res').innerHTML=db.items.filter(i=>[i.marque,i.type,i.taille,i.color,i.client].join(' ').toLowerCase().includes(q)).map(card).join('')||'<small>Aucun résultat. Essayez un autre mot.</small>'}
 function edit(id){cur=db.items.find(i=>i.id===id);photos=[...cur.ph];go('item',true)}
-function go(t,keep){tab=t;if(t==='add'&&!keep){cur=null;photos=[]}draw();scrollTo(0,0)}
+const ORD=['home','search','add','ship','more'];
+function go(t,keep,back){document.documentElement.style.setProperty('--dx',(ORD.indexOf(t)<ORD.indexOf(tab)?-28:28)+'px');if(!back&&t!==tab){try{t==='home'?history.replaceState({t},''):history[tab==='home'?'pushState':'replaceState']({t},'')}catch(e){}}tab=t;if(t==='add'&&!keep){cur=null;photos=[]}draw();const v=$('v');v.classList.remove('in');void v.offsetWidth;v.classList.add('in');if(t==='home')count();scrollTo(0,0)}
+addEventListener('popstate',()=>go('home',false,true));
+addEventListener('touchstart',()=>{},{passive:true});
+function count(){const b=document.querySelector('.hero b'),end=b&&parseFloat(b.textContent);if(!end)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700);b.textContent=Math.round(end*(1-(1-p)**3)*100)/100+' DT';if(p<1&&b.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const ready=()=>setTimeout(()=>$('sp').classList.add('off'),Math.max(0,1800-performance.now()));
 function draw(){const it=db.items;let h='';
 if(tab==='item')h=detail(cur);
-if(tab==='home'){const n=x=>it.filter(i=>i.status===x).length,m=months(it),mx=Math.max(1,...m.map(x=>x.v));const list=it.filter(i=>filt==='Tout'||(filt==='Dorment'?old(i):i.status===filt));h=`<h1 class="top">Ma Fripe</h1><div class="hero">Bénéfice réalisé<b>${sum(it.filter(i=>i.status==='Arrivé'),i=>(+i.vente||0)-cost(i))} DT</b><div class="bars">${m.map(x=>`<div><i style="height:${Math.max(0,x.v)/mx*48}px" title="${x.v} DT"></i>${x.l}</div>`).join('')}</div></div><div class="stats"><div><b>${n('En stock')}</b>En stock</div><div><b>${n('Envoyé')}</b>En route</div><div><b>${n('Arrivé')}</b>Livrées</div></div><div class="two"><div>Argent en stock<b>${sum(it.filter(i=>i.status==='En stock'),cost)} DT</b></div><div>À encaisser<b>${sum(it.filter(i=>i.pay==='Chez le livreur'),i=>+i.vente||0)} DT</b></div></div><h2>Mes pièces</h2><div class="chips">${['Tout',...S,'Dorment'].map(f=>`<button class="${f===filt?'on':''}" onclick="flt('${f}')">${f}</button>`).join('')}</div><div class="grid">${list.map(tile).join('')}</div>${list.length?'':'<small>Aucune pièce ici.</small>'}`}
-if(tab==='add'){const i=cur||{status:S[0],dAchat:today()};h=`<h2>${cur?'Fiche de la pièce':'Ajouter'}</h2>${box('Photos',file('addPh','Entière, étiquette, détails')+'<div class="thumbs" id="th"></div>')}<fieldset><legend>La pièce</legend>${field('marque','Marque',i.marque)}${field('type','Type',i.type)}${field('taille','Taille',i.taille)}${field('color','Couleur',i.color)}${field('lieu','Rangement (sac, carton…)',i.lieu)}${sel('etat','État',['Neuf','Propre','Avec défaut'],i.etat)}</fieldset><fieldset><legend>Prix</legend>${sel('balle','Balle (lot)',['—',...db.balles.map(b=>b.nom)],i.balle).replace('<select','<select onchange="useBalle(this.value)"')}${field('achat','Prix d’achat (DT)',i.achat,'number')}${field('frais','Frais (DT)',i.frais,'number')}${field('vente','Prix de vente (DT)',i.vente,'number')}</fieldset><fieldset><legend>Vente et client</legend>${sel('status','Statut',S,i.status)}${sel('canal','Vendu via',['—','Facebook','Instagram','TikTok','Direct'],i.canal)}${sel('pay','Paiement',['Non payé','Chez le livreur','Encaissé'],i.pay)}${field('client','Nom du client',i.client)}${field('tel','Téléphone du client',i.tel,'tel')}${field('adr','Adresse',i.adr)}</fieldset><fieldset><legend>Envoi</legend>${sel('mode','Mode d’envoi',['Livraison','Colis'],i.mode)}${sel('livreur','Livreur',['—',...db.livreurs.map(l=>l.nom)],i.livreur)}${field('suivi','Numéro de suivi du colis',i.suivi)}</fieldset><fieldset><legend>Dates</legend>${field('dAchat','Date d’achat',i.dAchat,'date')}${field('dVente','Date de vente',i.dVente,'date')}${field('dEnvoi','Date d’envoi',i.dEnvoi,'date')}${field('dArr','Date d’arrivée',i.dArr,'date')}</fieldset><button onclick="keepItem()">Enregistrer la pièce</button><div id="gain"></div><small id="msg" role="status"></small>${cur?share(cur):''}`}
-if(tab==='search')h=`<h2>Rechercher une pièce</h2>${file('find','Photographiez la pièce ou l’étiquette')}<label for="q">Ou écrivez</label><input id="q" oninput="text(this.value)" placeholder="Marque, type, taille, client"><div id="res" style="margin-top:12px"></div>`;
-if(tab==='ship'){h=`<h2>Envois</h2>${it.filter(i=>['Réservé','Envoyé','Retourné'].includes(i.status)).map(i=>card(i)+`<small>${esc(i.client)}, ${esc(i.mode)}, Livreur : ${esc(i.livreur||'—')}</small>`).join('')||'<small>Aucun envoi en cours.</small>'}<h2 style="margin-top:20px">Livreurs</h2>${db.livreurs.map(l=>`<div class="item"><div><b>${esc(l.nom)}</b><small>${esc(l.societe)}, ${esc(l.prix)} DT par envoi</small><a href="tel:${esc(l.tel)}" style="color:var(--stitch)" dir="ltr">${esc(l.tel)}</a></div></div>`).join('')}<fieldset><legend>Nouveau livreur</legend>${field('ln','Nom','')}${field('lt','Téléphone','','tel')}${field('ls','Société (ou indépendant)','')}${field('lp','Prix de l’envoi (DT)','','number')}<button onclick="addL()">Ajouter le livreur</button></fieldset>`}
-if(tab==='more'){const c={};it.filter(i=>i.client).forEach(i=>(c[i.client]=c[i.client]||[]).push(i));h=`${stats()}<h2>Balles (lots)</h2>${db.balles.map(b=>{const x=it.filter(i=>i.balle===b.nom);return`<div class="item"><div class="grow"><b>${esc(b.nom)}</b><small>${esc(b.prix)} DT, ${esc(b.nb)} pièces, ${(b.prix/b.nb).toFixed(2)} DT la pièce</small><small>Récupéré : ${sum(x.filter(i=>i.status==='Arrivé'),i=>+i.vente||0)} DT</small></div></div>`}).join('')}${box('Nouvelle balle',field('bn','Nom de la balle','')+field('bp','Prix total (DT)','','number')+field('bq','Nombre de pièces','','number')+'<button onclick="addB()">Ajouter la balle</button>')}<h2>Clients</h2>${Object.entries(c).map(([k,x])=>`<div class="item"><div class="grow"><b>${esc(k)}</b><small>${x.length} commande(s), ${x.filter(i=>i.status==='Retourné').length} retour(s)</small></div></div>`).join('')||'<small>Les clients apparaissent après une vente.</small>'}<h2>Sauvegarde</h2>${box('Vos données',`<small>Copiez la sauvegarde et gardez-la dans vos notes.</small><button onclick="copy(JSON.stringify(db))">Copier la sauvegarde</button><textarea id="bk" aria-label="Sauvegarde" placeholder="Collez ici une sauvegarde"></textarea><button onclick="restore()">Restaurer</button><small id="bm" role="status"></small>`)}`}
+if(tab==='home'){const n=x=>it.filter(i=>i.status===x).length,m=months(it),mx=Math.max(1,...m.map(x=>x.v));const list=it.filter(i=>filt==='Tout'||(filt==='Dorment'?old(i):i.status===filt));h=`<h1 class="top">Ma Fripe</h1><div class="hero">Bénéfice réalisé<b>${sum(it.filter(i=>i.status==='Arrivé'),i=>(+i.vente||0)-cost(i))} DT</b><div class="bars">${m.map(x=>`<div><i style="height:${Math.max(0,x.v)/mx*48}px" title="${x.v} DT"></i>${x.l}</div>`).join('')}</div></div><div class="stats"><div><b>${n('En stock')}</b>En stock</div><div><b>${n('Envoyé')}</b>En route</div><div><b>${n('Arrivé')}</b>Livrées</div></div><div class="two"><div>Argent en stock<b>${sum(it.filter(i=>i.status==='En stock'),cost)} DT</b></div><div>À encaisser<b>${sum(it.filter(i=>i.pay==='Chez le livreur'||(i.status==='Arrivé'&&i.pay!=='Encaissé')),i=>+i.vente||0)} DT</b></div></div><h2>Mes pièces</h2><div class="chips">${['Tout',...S,'Dorment'].map(f=>`<button class="${f===filt?'on':''}" onclick="flt('${f}')">${f}</button>`).join('')}</div><div class="grid">${list.map(tile).join('')}</div>${list.length?'':`<div class="empty"><span>👕</span>Aucune pièce ici.<button onclick="go('add')">Ajouter une pièce</button></div>`}`}
+if(tab==='add'){const i=cur||{status:S[0],dAchat:today()};h=`<h2>${cur?'Fiche de la pièce':'Ajouter'}</h2>${box('Photos',file('addPh','Entière, étiquette, détails')+'<div class="thumbs" id="th"></div>')}<fieldset><legend>La pièce</legend>${field('marque','Marque',i.marque)}${field('type','Type',i.type)}${field('taille','Taille',i.taille)}${field('color','Couleur',i.color)}${field('lieu','Rangement (sac, carton…)',i.lieu)}${sel('etat','État',['Neuf','Propre','Avec défaut'],i.etat)}</fieldset><fieldset><legend>Prix</legend>${sel('balle','Balle (lot)',['—',...db.balles.map(b=>b.nom)],i.balle).replace('<select','<select onchange="useBalle(this.value)"')}${field('achat','Prix d’achat (DT)',i.achat,'number')}${field('frais','Frais (DT)',i.frais,'number')}${field('vente','Prix de vente (DT)',i.vente,'number')}</fieldset><details ${cur?'open':''}><summary>Vente, client et envoi</summary><fieldset><legend>Vente et client</legend>${sel('status','Statut',S,i.status)}${sel('canal','Vendu via',['—','Facebook','Instagram','TikTok','Direct'],i.canal)}${sel('pay','Paiement',['Non payé','Chez le livreur','Encaissé'],i.pay)}${field('client','Nom du client',i.client)}${field('tel','Téléphone du client',i.tel,'tel')}${field('adr','Adresse',i.adr)}</fieldset><fieldset><legend>Envoi</legend>${sel('mode','Mode d’envoi',['Livraison','Colis'],i.mode)}${sel('livreur','Livreur',['—',...db.livreurs.map(l=>l.nom)],i.livreur)}${field('suivi','Numéro de suivi du colis',i.suivi)}</fieldset><fieldset><legend>Dates</legend>${field('dAchat','Date d’achat',i.dAchat,'date')}${field('dVente','Date de vente',i.dVente,'date')}${field('dEnvoi','Date d’envoi',i.dEnvoi,'date')}${field('dArr','Date d’arrivée',i.dArr,'date')}</fieldset></details><button class="savebar" onclick="keepItem()">Enregistrer la pièce</button><div id="gain"></div><small id="msg" role="status"></small>${cur?share(cur):''}`}
+if(tab==='search')h=`<h2>Rechercher une pièce</h2><label for="q">Écrivez pour chercher</label><input id="q" oninput="text(this.value)" placeholder="Marque, type, taille, client">${file('find','Ou cherchez avec une photo (essai)')}<div id="res" style="margin:12px 0"></div>`;
+if(tab==='ship'){h=`<h2>Envois</h2>${it.filter(i=>['Réservé','Envoyé','Retourné'].includes(i.status)).map(i=>card(i)+`<small>${esc(i.client)}, ${esc(i.mode)}, Livreur : ${esc(i.livreur||'—')}</small>`).join('')||'<small>Aucun envoi en cours.</small>'}<h2 style="margin-top:20px">Livreurs</h2>${db.livreurs.map(l=>`<div class="item"><div><b>${esc(l.nom)}</b><small>${esc(l.societe)}, ${esc(l.prix)} DT par envoi</small><a href="tel:${esc(l.tel)}" style="color:var(--stitch)" dir="ltr">${esc(l.tel)}</a>${delBtn(`delAt('livreurs',${db.livreurs.indexOf(l)})`,'Supprimer')}</div></div>`).join('')}<fieldset><legend>Nouveau livreur</legend>${field('ln','Nom','')}${field('lt','Téléphone','','tel')}${field('ls','Société (ou indépendant)','')}${field('lp','Prix de l’envoi (DT)','','number')}<button onclick="addL()">Ajouter le livreur</button></fieldset>`}
+if(tab==='more'){const c={};it.filter(i=>i.client).forEach(i=>(c[i.client]=c[i.client]||[]).push(i));h=`${stats()}<h2>Balles (lots)</h2>${db.balles.map(b=>{const x=it.filter(i=>i.balle===b.nom);return`<div class="item"><div class="grow"><b>${esc(b.nom)}</b><small>${esc(b.prix)} DT, ${esc(b.nb)} pièces, ${(b.prix/b.nb).toFixed(2)} DT la pièce</small><small>Récupéré : ${sum(x.filter(i=>i.status==='Arrivé'),i=>+i.vente||0)} DT</small>${delBtn(`delAt('balles',${db.balles.indexOf(b)})`,'Supprimer')}</div></div>`}).join('')}${box('Nouvelle balle',field('bn','Nom de la balle','')+field('bp','Prix total (DT)','','number')+field('bq','Nombre de pièces','','number')+'<button onclick="addB()">Ajouter la balle</button>')}<h2>Clients</h2>${Object.entries(c).map(([k,x])=>`<div class="item"><div class="grow"><b>${esc(k)}</b><small>${x.length} commande(s), ${x.filter(i=>i.status==='Retourné').length} retour(s)</small></div></div>`).join('')||'<small>Les clients apparaissent après une vente.</small>'}<h2>Sauvegarde</h2>${box('Vos données',`<small>Gardez le fichier en lieu sûr (Drive, WhatsApp à vous-même).</small><button onclick="backup()">Télécharger la sauvegarde</button><label class="pick">Ouvrir un fichier de sauvegarde<input type="file" accept=".json,application/json" onchange="fromFile(this)"></label><button onclick="copy(JSON.stringify(db))">Copier la sauvegarde</button><textarea id="bk" aria-label="Sauvegarde" placeholder="Collez ici une sauvegarde"></textarea><button onclick="if(sure(this))restore()">Restaurer</button><small id="bm" role="status"></small>`)}`}
 $('v').innerHTML=h;live();if(tab==='add')thumbs();
 const I={home:'M3 11l9-8 9 8M5 10v10h14V10',add:'M12 5v14M5 12h14',search:'M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-4-4',ship:'M2 7h11v9H2zM13 10h5l4 3v3h-9M6 19a2 2 0 100-.1M17 19a2 2 0 100-.1',more:'M4 6h16M4 12h16M4 18h16'};
 $('n').innerHTML=[['home','Accueil'],['search','Chercher'],['add','Ajouter'],['ship','Envois'],['more','Plus']].map(([k,t])=>`<button class="${k===tab?'on':''} ${k}" onclick="go('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>${t}</button>`).join('')}
-function keepItem(){if(!$('type').value.trim()){$('msg').textContent='Indiquez le type avant d’enregistrer.';return}const o={id:cur?cur.id:Date.now(),ph:photos};'marque type taille color etat achat frais vente status client tel adr mode livreur suivi lieu balle canal pay dAchat dVente dEnvoi dArr'.split(' ').forEach(k=>o[k]=$(k).value);if(cur)db.items[db.items.indexOf(cur)]=o;else db.items.unshift(o);const ok=save();go('home');if(!ok)$('v').insertAdjacentHTML('afterbegin','<small>La pièce n’est pas enregistrée sur le téléphone, elle sera perdue en fermant la page.</small>')}
+function sure(b){if(b.dataset.ok)return true;const t=b.textContent;b.dataset.ok=1;b.textContent='Appuyez encore pour confirmer';setTimeout(()=>{delete b.dataset.ok;b.textContent=t},3000);return false}
+const delBtn=(f,t)=>`<button class="danger" onclick="if(sure(this))${f}">${t}</button>`;
+function delItem(){db.items=db.items.filter(i=>i!==cur);cur=null;save();go('home');toast('Pièce supprimée')}
+function delAt(k,n){db[k].splice(n,1);save();draw()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='ma-fripe-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Fichier créé')}
+async function fromFile(el){const f=el.files[0];if(!f)return;$('bk').value=await f.text();el.value='';$('bm').textContent='Fichier chargé. Appuyez sur Restaurer.'}
+function keepItem(){if(!$('type').value.trim()){$('msg').textContent='Indiquez le type avant d’enregistrer.';return}const o={id:cur?cur.id:Date.now(),ph:photos};'marque type taille color etat achat frais vente status client tel adr mode livreur suivi lieu balle canal pay dAchat dVente dEnvoi dArr'.split(' ').forEach(k=>o[k]=$(k).value);if(o.status==='Arrivé'&&!o.dArr)o.dArr=today();if(cur)db.items[db.items.indexOf(cur)]=o;else db.items.unshift(o);const ok=save();go('home');if(!ok)$('v').insertAdjacentHTML('afterbegin','<small>La pièce n’est pas enregistrée sur le téléphone, elle sera perdue en fermant la page.</small>')}
 function useBalle(n){const b=db.balles.find(b=>b.nom===n);if(b)$('achat').value=(b.prix/b.nb).toFixed(2)}
-function addB(){const nom=$('bn').value.trim(),prix=+$('bp').value,nb=+$('bq').value;if(!nom||!(nb>0))return;db.balles.push({nom,prix,nb});save();draw()}
+function addB(){const nom=$('bn').value.trim(),prix=+$('bp').value,nb=+$('bq').value;if(!nom||!(nb>0)){toast('Indiquez le nom et le nombre de pièces');return}db.balles.push({nom,prix,nb});save();draw()}
 function copy(t){const show=()=>prompt2(t);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copié'),show):show()}
 function prompt2(t){$('v').insertAdjacentHTML('afterbegin',`<textarea aria-label="Texte à copier">${esc(t)}</textarea>`);scrollTo(0,0)}
-function toast(m){const d=document.createElement('div');d.className='btn';d.setAttribute('role','status');d.textContent=m;d.style.cssText='position:fixed;bottom:90px;left:16px;right:16px';document.body.append(d);setTimeout(()=>d.remove(),1500)}
-function restore(){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.items)||!Array.isArray(d.livreurs))throw 0;d.balles=d.balles||[];db=d;save();draw();toast('Données restaurées')}catch(e){$('bm').textContent='Sauvegarde illisible. Collez le texte complet.'}}
+function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1500)}
+function restore(){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.items)||!Array.isArray(d.livreurs))throw 0;d.balles=d.balles||[];d.items.forEach(i=>i.ph=i.ph||[]);db=d;save();draw();toast('Données restaurées')}catch(e){$('bm').textContent='Sauvegarde illisible. Collez le texte complet.'}}
 const ad=i=>`${i.type} ${i.marque}, taille ${i.taille}, ${i.color}. État : ${i.etat}. Prix : ${i.vente} DT.`;
 function share(i){const t=(i.tel||'').replace(/\D/g,'');return`<button onclick="copy(ad(cur))">Copier l’annonce</button>${t.length===8?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/216${t}?text=${encodeURIComponent('Bonjour, concernant votre commande : '+ad(i))}">Écrire au client sur WhatsApp</a>`:''}`}
-function addL(){if(!$('ln').value.trim())return;db.livreurs.push({nom:$('ln').value,tel:$('lt').value,societe:$('ls').value,prix:$('lp').value||0});save();draw()}
+function addL(){if(!$('ln').value.trim()){toast('Indiquez le nom du livreur');return}db.livreurs.push({nom:$('ln').value,tel:$('lt').value,societe:$('ls').value,prix:$('lp').value||0});save();draw()}
 const open_=()=>new Promise((ok,ko)=>{const r=indexedDB.open('mafripe',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
-open_().then(d=>new Promise((ok,ko)=>{const q=d.transaction('k').objectStore('k').get('db');q.onsuccess=()=>{db=q.result||db;store=d;ok()};q.onerror=ko})).then(draw).catch(()=>{draw();toast('Stockage indisponible')});
+open_().then(d=>new Promise((ok,ko)=>{const q=d.transaction('k').objectStore('k').get('db');q.onsuccess=()=>{db=q.result||db;store=d;ok()};q.onerror=ko})).then(()=>{draw();ready()}).catch(()=>{draw();ready();toast('Stockage indisponible')});
 try{navigator.storage.persist();navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
 </body>

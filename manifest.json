@@ -3,8 +3,8 @@
  "short_name": "Ma Fripe",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#f8f5ee",
- "theme_color": "#1f4a38",
+ "background_color": "#17263c",
+ "theme_color": "#17263c",
  "icons": [
   {
    "src": "icon.png",
